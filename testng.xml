@@ -1,0 +1,37 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Parallel run across devices: each <test> is one device and runs on its own thread.
+  Rules for parallel Appium sessions:
+    - every device needs its own udid      (adb devices / xcrun simctl list)
+    - every device needs its own systemPort (Android UiAutomator2 port, iOS wdaLocalPort)
+    - thread-count >= number of <test> blocks
+-->
+<suite name="Mobile Parallel Suite" parallel="tests" thread-count="2" verbose="1">
+
+    <listeners>
+        <listener class-name="com.mobile.automation.listeners.AnnotationTransformer"/>
+    </listeners>
+
+    <test name="Android-Device-1">
+        <parameter name="platform" value="android"/>
+        <parameter name="deviceName" value="Emulator-5554"/>
+        <parameter name="udid" value="emulator-5554"/>
+        <parameter name="platformVersion" value=""/>
+        <parameter name="systemPort" value="8200"/>
+        <classes>
+            <class name="com.mobile.automation.tests.SettingsTest"/>
+        </classes>
+    </test>
+
+    <test name="Android-Device-2">
+        <parameter name="platform" value="android"/>
+        <parameter name="deviceName" value="Emulator-5556"/>
+        <parameter name="udid" value="emulator-5556"/>
+        <parameter name="platformVersion" value=""/>
+        <parameter name="systemPort" value="8201"/>
+        <classes>
+            <class name="com.mobile.automation.tests.SettingsTest"/>
+        </classes>
+    </test>
+
+</suite>

@@ -1,0 +1,7 @@
+{
+  "settingsMenus": [
+    { "menu": "Network", "expectedText": "Internet" },
+    { "menu": "Display", "expectedText": "Brightness" },
+    { "menu": "About", "expectedText": "Android version" }
+  ]
+}
